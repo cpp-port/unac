@@ -1,0 +1,112 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		0147EAF07DB25BA1DAADC6EF /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 02D341FBD6175FC51E59A9D8;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = 805F21325FA01A416B3CB1F8;
+			productRefGroup = 693D7D0297C8C35B9E2C40C4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (9AA652672A3345560082D8B3 /* unac */);
+		};
+		805F21325FA01A416B3CB1F8 = {
+			isa = PBXGroup;
+			children = (
+				6B904B67FDAC0A40A790B86B /* ExternalLibrary.xcconfig */,
+				4CBB978AAB9AEBD7B0C56291 /* provision-dylib.sh */,
+				693D7D0297C8C35B9E2C40C4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9AA652672A3345560082D8B3 /* unac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 62DDCF27A9FE5A2B8A49B751;
+			buildPhases = (4F87BA73A9B03BABFA016FA1 /* Provision dynamic library */);
+			dependencies = ();
+			name = unac;
+			productName = unac;
+			productReference = 9AA652682A3345560082D8B3 /* libunac.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+			buildRules = ();
+		};
+		4F87BA73A9B03BABFA016FA1 /* Provision dynamic library */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ("$(SRCROOT)/../xcode/provision-dylib.sh");
+			name = "Provision dynamic library";
+			outputPaths = ("$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)");
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SCRIPT_INPUT_FILE_0\"\n";
+		};
+		62DDCF27A9FE5A2B8A49B751 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (27887DC860E500D35B7D152F, C959D59F79FB117E081DEDC0);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		02D341FBD6175FC51E59A9D8 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (B0961715D2916AF02F2D7A5F, FEB87A3FFBC9EECA83205FB3);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B0961715D2916AF02F2D7A5F = {
+			isa = XCBuildConfiguration;
+			buildSettings = { SDKROOT = macosx; };
+			name = Debug;
+		};
+		FEB87A3FFBC9EECA83205FB3 = {
+			isa = XCBuildConfiguration;
+			buildSettings = { SDKROOT = macosx; };
+			name = Release;
+		};
+		27887DC860E500D35B7D152F = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6B904B67FDAC0A40A790B86B;
+			buildSettings = {};
+			name = Debug;
+		};
+		C959D59F79FB117E081DEDC0 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6B904B67FDAC0A40A790B86B;
+			buildSettings = {};
+			name = Release;
+		};
+		6B904B67FDAC0A40A790B86B /* ExternalLibrary.xcconfig */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = ../xcode/ExternalLibrary.xcconfig;
+			sourceTree = "<group>";
+		};
+		4CBB978AAB9AEBD7B0C56291 /* provision-dylib.sh */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.sh;
+			path = "../xcode/provision-dylib.sh";
+			sourceTree = "<group>";
+		};
+		693D7D0297C8C35B9E2C40C4 = {
+			isa = PBXGroup;
+			children = (9AA652682A3345560082D8B3 /* libunac.dylib */);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9AA652682A3345560082D8B3 = {
+			isa = PBXFileReference;
+			explicitFileType = compiled.mach-o.dylib;
+			includeInIndex = 0;
+			path = libunac.dylib;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+	};
+	rootObject = 0147EAF07DB25BA1DAADC6EF /* Project object */;
+}
