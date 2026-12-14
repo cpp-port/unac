@@ -52,3 +52,18 @@ behavior for combining marks. All three native Windows executions passed.
 The XP-profile unac and matching iconv import only `KERNEL32.dll`,
 `msvcrt.dll` and `iconv.dll` as applicable; neither imports UCRT or libgcc.
 Actual ReactOS/Windows XP execution and the XP Release preset remain unverified.
+
+## BSD and Linux
+
+NetBSD, FreeBSD, OpenBSD, DragonFly BSD and Linux use an installed
+`unac.h` and `libunac` when both are available (including NetBSD's
+`textproc/unac` under `/usr/pkg`). Otherwise CMake fetches the pinned
+archive at configure time and builds a shared library using Iconv.
+Both paths provide the `unac` target and its include directory.
+
+Use `-DUNAC_USE_SYSTEM=OFF` to force the source build. For offline builds,
+set `UNAC_SOURCE_DIR` to an unpacked source tree or `UNAC_URL` to a local
+archive. Install a source build with `cmake --install build --prefix /path/to/sdk`
+when using `build` as the standalone build directory.
+
+The parent NetBSD build requires pkgsrc textproc/unac by default and skips this project. Set -DUNAC_USE_SYSTEM=OFF to build it instead.

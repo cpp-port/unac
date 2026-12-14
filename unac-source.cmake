@@ -1,0 +1,13 @@
+# Correct the upstream int lengths passed as size_t pointers, as on Windows.
+file(READ "${upstream_source}/unac.c" adapted_source)
+foreach(variable IN ITEMS utf16_length utf16_unaccented_length)
+    if(NOT adapted_source MATCHES "int ${variable} = 0;")
+        message(FATAL_ERROR "Unsupported unac source: missing ${variable} declaration")
+    endif()
+    string(REPLACE "int ${variable} = 0;" "size_t ${variable} = 0;" adapted_source "${adapted_source}")
+endforeach()
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/unac-adapted.c" CONTENT "${adapted_source}" @ONLY)
+add_library(unac SHARED "${CMAKE_CURRENT_BINARY_DIR}/unac-adapted.c")
+target_include_directories(unac PUBLIC "$<BUILD_INTERFACE:${upstream_source}>")
+target_compile_definitions(unac PRIVATE HAVE_VSNPRINTF "UNAC_VERSION=\"${UNAC_VERSION}\"")
+target_link_libraries(unac PRIVATE Iconv::Iconv)

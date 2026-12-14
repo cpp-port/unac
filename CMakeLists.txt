@@ -42,8 +42,14 @@ get_filename_component(default_external_root
 set(EXTERNAL_BUILD_ROOT "${default_external_root}" CACHE PATH "Shared external_build root")
 get_filename_component(EXTERNAL_BUILD_ROOT "${EXTERNAL_BUILD_ROOT}" ABSOLUTE)
 
+set(unac_default_url "https://deb.debian.org/debian/pool/main/u/unac/unac_${UNAC_VERSION}.orig.tar.gz")
+if(CMAKE_SYSTEM_NAME MATCHES "^(NetBSD|FreeBSD|OpenBSD|DragonFly|Linux)$")
+    include(posix.cmake)
+    return()
+endif()
+
 if(NOT UNAC_URL)
-    set(UNAC_URL "https://deb.debian.org/debian/pool/main/u/unac/unac_${UNAC_VERSION}.orig.tar.gz")
+    set(UNAC_URL "${unac_default_url}")
 endif()
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
